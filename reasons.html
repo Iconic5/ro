@@ -1,0 +1,72 @@
+<!doctype html>
+<html>
+  <head>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body onload="createStars()">
+    <div class="stars"></div>
+
+    <div class="section">
+      <h2>24 Reasons I Adore You</h2>
+
+      <div class="grid" id="grid"></div>
+
+      <button onclick="location.href = 'memory.html'">Go Deeper 🌙</button>
+    </div>
+
+    <script src="script.js"></script>
+
+    <script>
+      const reasons = [
+        "Because your eyes & eye lashes",
+        "Because your giraffe like height",
+        "Because you're cute and handsome",
+        "Because kindness, empathy & emotion",
+        "Because you're raised well",
+        "Because you let me love you.",
+        "Because your hugs fix things.",
+        "Because you're down-to-earth & humble",
+        "Because you are my calm.",
+        "Because of your touch, hug and kisses",
+        "Because you care deeply.",
+        "Because you choose me.",
+        "Because you don't get angry when i sleep in the mid convo.",
+        "Because you love me in my every phases (good & bad)",
+        "Because you help me to be the best version of myself.",
+        "Because you protect me.",
+        "Because you make me feel safe",
+        "Because you make ordinary days magical.",
+        "Because you make me feel comfortable",
+        "Because you make me feel wanted.",
+        "Because you make me feel at home",
+        "Because you are patient.",
+        "Because you are mine.",
+        "Because mai toun pyaar karuhu.",
+      ];
+
+      let revealed = 0;
+
+      const grid = document.getElementById("grid");
+
+      reasons.forEach((reason, i) => {
+        let card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML =
+          "Reason " + (i + 1) + "<div class='hidden-text'>" + reason + "</div>";
+
+        card.onclick = function () {
+          if (!card.classList.contains("revealed")) {
+            card.querySelector(".hidden-text").style.display = "block";
+            card.classList.add("revealed");
+            revealed++;
+            if (revealed === 24) {
+              confetti();
+            }
+          }
+        };
+
+        grid.appendChild(card);
+      });
+    </script>
+  </body>
+</html>
